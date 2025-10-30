@@ -1,0 +1,14 @@
+[package]
+name = "gold_miner"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wasm-bindgen = "0.2.84"
+web-sys = { version = "0.3.60", features = ["CanvasRenderingContext2d", "HtmlCanvasElement", "Window", "Document", "KeyboardEvent"] }
+js-sys = "0.3.60"
+rand = "0.8.5"
+chrono = { version = "0.4", features = ["wasm-bindgen"] }

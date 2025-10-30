@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>黄金矿工 - Rust WebAssembly 游戏</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        
+        h1 {
+            color: #333;
+        }
+        
+        #gameCanvas {
+            border: 2px solid #333;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions h2 {
+            margin-top: 0;
+            color: #555;
+        }
+        
+        .instructions ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .instructions li {
+            margin: 5px 0;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>黄金矿工</h1>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    
+    <div class="instructions">
+        <h2>游戏说明</h2>
+        <ul>
+            <li>→ ← 方向键：旋转钩子</li>
+            <li>空格键：抛出/收回钩子</li>
+            <li>R键：游戏结束后重新开始</li>
+            <li>目标：在时间结束前收集尽可能多的黄金</li>
+            <li>注意：石头会减慢你的钩子速度！</li>
+        </ul>
+    </div>
+
+    <!-- 加载生成的Wasm模块 -->
+    <script type="module">
+        import init from './pkg/gold_miner.js';
+        
+        async function run() {
+            await init();
+            
+            // 获取Canvas元素
+            const canvas = document.getElementById('gameCanvas');
+            
+            // 创建游戏实例
+            const game = new gold_miner.GoldMinerGame(canvas);
+            
+            // 开始游戏
+            game.start();
+            
+            // 监听键盘事件
+            window.addEventListener('keydown', (event) => {
+                game.handle_key_down(event);
+            });
+        }
+        
+        run();
+    </script>
+</body>
+</html>
